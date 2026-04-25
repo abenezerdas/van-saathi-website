@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: van-saathi-website
+    runtime: static
+    buildCommand: echo "Static site - no build needed"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /style.css
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /script.js
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /vanicon.png
+        name: Cache-Control
+        value: public, max-age=2592000
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
